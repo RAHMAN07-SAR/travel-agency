@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VoyagePro Travel — Curated Journeys & Experiences</title>
+  <meta name="description" content="VoyagePro Travel — curated travel packages, bespoke itineraries and unforgettable experiences. Based in [Location]. Contact +91 96766 59153" />
+  <meta name="author" content="VoyagePro / Redes Creation" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="https://images.unsplash.com/photo-1502920917128-1aa500764bce?auto=format&fit=crop&w=64&q=60" />
+  <meta property="og:title" content="VoyagePro Travel — Curated Journeys"/>
+  <meta property="og:description" content="Bespoke travel packages, curated experiences. Contact us: +91 96766 59153"/>
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"/>
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* ===========================
+       BASE / RESET
+       =========================== */
+    :root{
+      --primary:#e53935; /* red */
+      --dark:#0b0f12;
+      --muted:#6b7280;
+      --accent:#111827;
+      --bg:#f7f9fb;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 12px;
+      --max-width:1200px;
+      --shadow-sm: 0 2px 6px rgba(10,10,10,0.06);
+      --shadow-md: 0 8px 30px rgba(10,10,10,0.12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #0f1724 0%, #0b0f12 45%, #0b0f12 45%, #0b0f12 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max-width); margin:0 auto; padding:0 20px;}
+    /* ===========================
+       NAV / HEADER
+       =========================== */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:80;
+      background:linear-gradient(180deg, rgba(11,15,18,0.6), rgba(11,15,18,0.85));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .logo{
+      width:46px;
+      height:46px;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(135deg,#111827,#1f2937);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--primary);
+      font-size:18px;
+    }
+    .brand h1{font-size:18px;margin:0;color:#fff;letter-spacing:0.2px}
+    nav.main-nav{
+      display:flex;
+      gap:22px;
+      align-items:center;
+    }
+    nav.main-nav a{
+      color:#cbd5e1;
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav.main-nav a:hover,
+    nav.main-nav a[aria-current="page"]{
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      color:#fff;
+    }
+    .cta-group{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      background:var(--primary);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      border:none;
+      box-shadow: 0 6px 18px rgba(229,57,53,0.18);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.06);
+      font-weight:600;
+      box-shadow:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      width:44px;height:44px;border-radius:10px;
+      align-items:center;justify-content:center;color:#fff;
+    }
+
+    /* ===========================
+       HERO
+       =========================== */
+    .hero{
+      min-height:82vh;
+      display:flex;
+      align-items:center;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+      padding:48px 0 80px;
+    }
+    .hero .bg-media{
+      position:absolute;
+      inset:0;
+      z-index:0;
+      background-image: linear-gradient(180deg, rgba(11,15,18,0.45), rgba(11,15,18,0.75)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;
+      background-position:center;
+      filter:contrast(1.02) saturate(1.05);
+      transform:scale(1);
+    }
+    .hero .overlay-shape{
+      position:absolute;
+      right:-8%;
+      top:10%;
+      width:55%;
+      height:120%;
+      background:linear-gradient(180deg, rgba(229,57,53,0.95), rgba(17,24,39,0.95));
+      clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+      opacity:0.95;
+      z-index:1;
+      transform:translateZ(0);
+      will-change:transform;
+      animation: floatShape 8s ease-in-out infinite;
+    }
+    @keyframes floatShape {
+      0%{ transform:translateY(0) rotate(0deg) }
+      50%{ transform:translateY(10px) rotate(3deg) }
+      100%{ transform:translateY(0) rotate(0deg) }
+    }
+    .hero .hero-inner{
+      position:relative;
+      z-index:5;
+      display:grid;
+      grid-template-columns: 1fr 460px;
+      gap:36px;
+      align-items:center;
+      width:100%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+    .hero h2{font-size:34px;margin:0 0 10px;color:#fff;line-height:1.05}
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      color:var(--primary);
+      font-size:13px;
+      margin-bottom:12px;
+      letter-spacing:0.8px;
+    }
+    .hero p.lead{color:rgba(230,238,246,0.9); font-size:16px; margin:0 0 20px}
+    .hero .hero-ctas{
+      display:flex; gap:12px; margin-top:14px;
+    }
+    .hero .stat-grid{
+      display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;
+    }
+    .stat{
+      background:rgba(255,255,255,0.04);
+      border-radius:10px; padding:12px 14px; min-width:120px;
+      display:flex; flex-direction:column; gap:6px; text-align:left;
+    }
+    .stat h3{margin:0;font-size:18px;color:#fff}
+    .stat p{margin:0;color:var(--muted); font-size:13px}
+    .hero-visual{
+      border-radius:16px; overflow:hidden; box-shadow:var(--shadow-md);
+      border:1px solid rgba(255,255,255,0.03); transform:translateY(0);
+    }
+    .hero-visual img{height:100%; width:100%; object-fit:cover}
+
+    /* ===========================
+       SECTION: SERVICES
+       =========================== */
+    section.services{
+      padding:56px 0;
+      background:linear-gradient(180deg, #081018 0%, #071018 100%);
+      color:#fff;
+    }
+    .services .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .service{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;
+      border-radius:12px;
+      display:flex; gap:12px; align-items:flex-start;
+      transition: transform .28s ease, box-shadow .28s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .service:hover{transform:translateY(-6px); box-shadow:var(--shadow-md)}
+    .service .icon{
+      width:56px;height:56px;border-radius:10px;flex:0 0 56px;
+      display:flex;align-items:center;justify-content:center;font-weight:700;background:rgba(255,255,255,0.03)
+    }
+    .service h4{margin:0;font-size:16px}
+    .service p{margin:6px 0 0;color:rgba(230,238,246,0.85);font-size:14px}
+
+    /* ===========================
+       SECTION: ABOUT (two-column)
+       =========================== */
+    section.about{
+      padding:56px 0;
+      color:#fff;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    .about-inner{
+      display:grid;
+      grid-template-columns: 560px 1fr;
+      gap:26px;
+      align-items:center;
+    }
+    .about .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .about .founder{
+      display:flex; gap:14px; align-items:center;
+    }
+    .avatar{width:96px;height:96px;border-radius:12px; overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .founder h3{margin:0;font-size:20px}
+    .founder p{margin:2px 0 0;color:var(--muted)}
+
+    /* ===========================
+       PORTFOLIO / TRIPS GRID
+       =========================== */
+    .portfolio { padding:56px 0; }
+    .portfolio .filters{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap }
+    .pill{ padding:8px 12px;border-radius:40px;border:1px solid rgba(255,255,255,0.04); background:transparent; cursor:pointer; color:rgba(255,255,255,0.85)}
+    .pill.active{ background:var(--primary); color:white; box-shadow: 0 8px 22px rgba(229,57,53,0.14) }
+
+    .trip-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+    .trip{ position:relative; border-radius:12px; overflow:hidden; height:260px; display:flex; align-items: flex-end; color:white; padding:18px; border:1px solid rgba(255,255,255,0.03); background-size:cover; background-position:center; transition: transform .28s ease, box-shadow .28s ease;}
+    .trip:hover{ transform:translateY(-10px); box-shadow:var(--shadow-md) }
+    .trip .meta{ backdrop-filter: blur(4px); background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.6)); padding:12px; border-radius:8px; width:100%; }
+    .trip h4{ margin:0 }
+    .trip p{ margin:4px 0 0; color:rgba(255,255,255,0.85); font-size:13px }
+
+    /* ===========================
+       TESTIMONIALS / CAROUSEL
+       =========================== */
+    section.testimonials { padding:56px 0; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); }
+    .carousel{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+    }
+    .testimonial{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px; padding:18px; width:320px; min-height:160px; border:1px solid rgba(255,255,255,0.03);
+    }
+    .stars{ color:var(--primary); margin-bottom:8px }
+
+    /* ===========================
+       PRICING
+       =========================== */
+    .pricing{ padding:56px 0; }
+    .pricing .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+    .plan{
+      padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      text-align:left;
+    }
+    .plan.popular{ border:2px solid var(--primary); transform:translateY(-8px); box-shadow:var(--shadow-md) }
+
+    /* ===========================
+       BLOG PREVIEW
+       =========================== */
+    .blog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-bottom:28px; }
+
+    /* ===========================
+       FAQ
+       =========================== */
+    .faq .item{ background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.03)}
+    .faq button.q{ background:transparent; border:none; width:100%; text-align:left; color:#fff; font-weight:700; padding:8px; font-size:15px; cursor:pointer }
+
+    /* ===========================
+       CONTACT
+       =========================== */
+    .contact{
+      padding:56px 0;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.03));
+    }
+    .contact .grid{ display:grid; grid-template-columns: 1fr 420px; gap:26px; align-items:start }
+    .form input, .form textarea, .form select {
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:#fff; margin-bottom:10px;
+    }
+    .form label{ display:block; font-size:13px; color:var(--muted); margin-bottom:6px }
+
+    /* ===========================
+       FOOTER
+       =========================== */
+    footer{ padding:28px 0 60px; color:rgba(230,238,246,0.85); border-top:1px solid rgba(255,255,255,0.03); margin-top:40px; }
+    .footer-grid{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px; align-items:start; }
+
+    /* ===========================
+       RESPONSIVE
+       =========================== */
+    @media (max-width:1100px){
+      .hero .hero-inner{ grid-template-columns:1fr 380px }
+      .about-inner{ grid-template-columns:1fr }
+      .portfolio .trip-grid{ grid-template-columns:repeat(2,1fr) }
+      .services .grid{ grid-template-columns:repeat(2,1fr) }
+      .blog-grid{ grid-template-columns:repeat(2,1fr) }
+    }
+    @media (max-width:820px){
+      nav.main-nav{ display:none }
+      .mobile-toggle{ display:inline-flex }
+      .hero .hero-inner{ grid-template-columns:1fr; text-align:left }
+      .hero .overlay-shape{ display:none }
+      .hero-visual{ margin-top:18px }
+      .services .grid{ grid-template-columns:1fr }
+      .trip-grid{ grid-template-columns:1fr }
+      .testimonial{ width:100% }
+      .pricing .cards{ grid-template-columns:1fr }
+      .footer-grid{ grid-template-columns:1fr }
+      .contact .grid{ grid-template-columns:1fr }
+    }
+
+    /* ===========================
+       SMALL INTERACTIONS & UTILITIES
+       =========================== */
+    .fade-in{ opacity:0; transform:translateY(8px); animation: fadeUp .7s forwards; }
+    .fade-in.delay-1{ animation-delay:.08s }
+    .fade-in.delay-2{ animation-delay:.16s }
+    .fade-in.delay-3{ animation-delay:.24s }
+    @keyframes fadeUp{ to{opacity:1; transform:none} }
+    .sr-only{ position:absolute!important; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0 }
+    .grid-gap{ display:grid; grid-template-columns: repeat(12, 1fr); gap:12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="container header-inner">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">VP</div>
+        <div>
+          <h1>VoyagePro</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Curated Journeys — [Location]</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="cta-group" role="region" aria-label="Header actions">
+        <button class="btn" onclick="scrollToContact()" title="Call us now">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.72 19.72 0 0 1-8.63-3.11 19.5 19.5 0 0 1-6-6A19.72 19.72 0 0 1 1.08 4.18 2 2 0 0 1 3 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.08.78 3.03a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l1.22-1.22a2 2 0 0 1 2.11-.45c.95.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/></svg>
+          +91 96766 59153
+        </button>
+        <button class="btn secondary" onclick="openContactPopup()" aria-haspopup="dialog">Get a Quote</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" onclick="toggleMobileMenu(event)">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <rect width="18" height="2" rx="1" fill="white"></rect>
+            <rect y="5" width="18" height="2" rx="1" fill="white"></rect>
+            <rect y="10" width="18" height="2" rx="1" fill="white"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" role="dialog" aria-modal="false" aria-hidden="true" style="position:fixed;inset:0;display:none;z-index:200">
+      <div style="position:absolute;inset:0;background:rgba(3,7,12,0.6)" onclick="toggleMobileMenu()"></div>
+      <div style="position:absolute;right:0;top:0;height:100%;width:320px;background:#071018;padding:20px;border-left:1px solid rgba(255,255,255,0.03);">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo" style="width:40px;height:40px">VP</div>
+            <div>
+              <strong>VoyagePro</strong><div style="font-size:12px;color:var(--muted)">Based in [Location]</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu()" aria-label="Close menu" style="background:transparent;border:none;color:#fff;font-size:18px">✕</button>
+        </div>
+        <nav style="margin-top:22px;display:flex;flex-direction:column;gap:12px">
+          <a href="index.html" style="padding:12px;border-radius:8px">Home</a>
+          <a href="about.html" style="padding:12px;border-radius:8px">About</a>
+          <a href="programs.html" style="padding:12px;border-radius:8px">Programs</a>
+          <a href="testimonials.html" style="padding:12px;border-radius:8px">Testimonials</a>
+          <a href="blog.html" style="padding:12px;border-radius:8px">Blog</a>
+          <a href="contact.html" style="padding:12px;border-radius:8px">Contact</a>
+        </nav>
+        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.03);padding-top:12px;display:flex;gap:10px">
+          <a href="#" aria-label="facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="twitter"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main role="main">
+    <section class="hero" aria-label="Hero section">
+      <div class="bg-media" aria-hidden="true"></div>
+      <div class="overlay-shape" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <div>
+          <div class="eyebrow fade-in delay-1">LIMITED TIME • Exclusive Packages</div>
+          <h2 class="fade-in delay-1">No excuses. Just trips, discovery, and unforgettable memories.</h2>
+          <p class="lead fade-in delay-2">VoyagePro crafts bespoke travel experiences — from hidden beaches to cultural deep-dives. Local experts, small groups, and sustainable practices.</p>
+
+          <div class="hero-ctas fade-in delay-2">
+            <button class="btn" onclick="openContactPopup()">Get Started</button>
+            <a class="btn secondary" href="#trips">Explore Packages</a>
+          </div>
+
+          <div class="stat-grid fade-in delay-3" aria-hidden="false" style="margin-top:24px">
+            <div class="stat" role="note">
+              <h3>+250 Trips</h3>
+              <p>Curated experiences worldwide</p>
+            </div>
+            <div class="stat" role="note">
+              <h3>4.9/5</h3>
+              <p>Average traveler rating</p>
+            </div>
+            <div class="stat" role="note">
+              <h3>24/7 Support</h3>
+              <p>Local & global assistance</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-in delay-2" aria-hidden="false" role="img" aria-label="Hero travel photo">
+          <!-- Using both your provided image and online images -->
+          <img src="/mnt/data/02231c79-b4fb-4adf-9fd7-080b2b6b54e3.jpg"
+               alt="Adventurous traveler lifting luggage on dock at sunrise — VoyagePro featured trip"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1200&q=80'">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <h2 id="servicesTitle" style="margin:0 0 16px">Our Services</h2>
+        <p style="color:var(--muted); margin:0 0 20px">Everything from flight & hotel bookings to fully guided cultural expeditions.</p>
+
+        <div class="grid" role="list" aria-label="Service list">
+          <div class="service fade-in delay-1" role="listitem">
+            <div class="icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <div>
+              <h4>Flight & Hotel</h4>
+              <p>We book flights & hotels with our partner network to suit every budget.</p>
+            </div>
+          </div>
+
+          <div class="service fade-in delay-2" role="listitem">
+            <div class="icon"><i class="fa-solid fa-stopwatch-20"></i></div>
+            <div>
+              <h4>Guided Experiences</h4>
+              <p>Local guides, unique experiences — culinary, cultural, and adventure-based.</p>
+            </div>
+          </div>
+
+          <div class="service fade-in delay-3" role="listitem">
+            <div class="icon"><i class="fa-brands fa-safari"></i></div>
+            <div>
+              <h4>Travel Protection</h4>
+              <p>Custom insurance and 24/7 emergency support for safe travel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" aria-labelledby="aboutTitle">
+      <div class="container about-inner">
+        <div class="card fade-in delay-1">
+          <h3 id="aboutTitle">We have a great deal of travel experience</h3>
+          <p style="color:var(--muted); margin-top:6px">VoyagePro is built by travelers — for travelers. Over a decade of building immersive itineraries and trusted local relationships.</p>
+
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px">
+              <h4 style="margin:0">Personalized Itineraries</h4>
+              <p style="color:var(--muted);margin:6px 0 0">We design trips matching your pace and priorities.</p>
+            </div>
+            <div style="flex:1;min-width:220px">
+              <h4 style="margin:0">Small Groups</h4>
+              <p style="color:var(--muted);margin:6px 0 0">More meaningful experiences, less crowding.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:18px;align-items:center">
+            <div class="avatar">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=60" alt="Founder portrait">
+            </div>
+            <div>
+              <div class="founder">
+                <div>
+                  <h3>Rahman — Founder & Lead Curator</h3>
+                  <p class="muted">An explorer for 20 years; Rahman builds local-first experiences that matter.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="btn" href="#contact">Plan my Trip</a>
+            <a class="btn secondary" href="#trips" style="margin-left:10px">See Trips</a>
+          </div>
+        </div>
+
+        <aside class="card fade-in delay-2" aria-label="Quick facts">
+          <h4 style="margin-top:0">Why choose us?</h4>
+          <ul style="color:var(--muted);margin:10px 0 0;padding-left:18px">
+            <li>Dedicated local operations</li>
+            <li>Sustainable partners</li>
+            <li>Transparent pricing</li>
+            <li>24/7 support on trips</li>
+          </ul>
+          <div style="margin-top:12px">
+            <strong style="display:block">Contact</strong>
+            <div style="color:var(--muted)">+91 96766 59153</div>
+            <div style="color:var(--muted)">info@redescreation.in</div>
+            <div style="color:var(--muted);margin-top:8px">www.redescreation.in</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / TRIPS -->
+    <section id="trips" class="portfolio" aria-labelledby="tripsTitle">
+      <div class="container">
+        <h2 id="tripsTitle">Featured Trips</h2>
+        <p style="color:var(--muted); margin:6px 0 18px">Filter by interest — Adventure, Culture, Relaxation.</p>
+
+        <div class="filters" role="tablist" aria-label="Trip filters">
+          <button class="pill active" data-filter="all" onclick="filterTrips(event)">All</button>
+          <button class="pill" data-filter="adventure" onclick="filterTrips(event)">Adventure</button>
+          <button class="pill" data-filter="culture" onclick="filterTrips(event)">Culture</button>
+          <button class="pill" data-filter="relax" onclick="filterTrips(event)">Relax</button>
+        </div>
+
+        <div class="trip-grid" id="tripGrid" role="list">
+          <article class="trip" data-category="adventure" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Himalayan Trek — 9 days</h4>
+              <p>Remote villages, towering peaks, local teahouse stays.</p>
+            </div>
+          </article>
+
+          <article class="trip" data-category="culture" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Royal Cities — 7 days</h4>
+              <p>Museums, palaces, and culinary workshops.</p>
+            </div>
+          </article>
+
+          <article class="trip" data-category="relax" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Tropical Coast — 6 days</h4>
+              <p>Beach bungalows and island hopping.</p>
+            </div>
+          </article>
+
+          <article class="trip" data-category="adventure" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Desert Safari — 4 days</h4>
+              <p>Sand dunes, stargazing, and cultural nights.</p>
+            </div>
+          </article>
+
+          <article class="trip" data-category="culture" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Heritage Walks — 3 days</h4>
+              <p>Guided urban walks with local artisans.</p>
+            </div>
+          </article>
+
+          <article class="trip" data-category="relax" role="listitem" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80')">
+            <div class="meta">
+              <h4>Wellness Retreat — 5 days</h4>
+              <p>Yoga, spa, and farm-to-table dining.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" aria-labelledby="testiTitle">
+      <div class="container">
+        <h2 id="testiTitle">What Travelers Say</h2>
+        <div class="carousel" role="region" aria-label="Testimonials carousel">
+          <div class="testimonial" data-index="0">
+            <div class="stars">★★★★★</div>
+            <p>"VoyagePro planned the perfect honeymoon for us — attention to detail from start to finish."</p>
+            <div style="margin-top:12px; font-weight:700">— Priya, New Delhi</div>
+          </div>
+          <div class="testimonial" data-index="1" style="display:none">
+            <div class="stars">★★★★★</div>
+            <p>"Local guides, authentic food, and thoughtful itineraries. Highly recommend."</p>
+            <div style="margin-top:12px; font-weight:700">— Mark, Bangalore</div>
+          </div>
+          <div class="testimonial" data-index="2" style="display:none">
+            <div class="stars">★★★★★</div>
+            <p>"Everything went smoothly — transport, guides and the small group made it memorable."</p>
+            <div style="margin-top:12px; font-weight:700">— Aisha, Mumbai</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px;justify-content:center">
+          <button class="pill" onclick="prevTesti()" aria-label="Previous testimonial">Prev</button>
+          <button class="pill" onclick="nextTesti()" aria-label="Next testimonial">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <h2 id="pricingTitle">Packages</h2>
+        <p style="color:var(--muted)">Choose a plan — customize it or ask for bespoke add-ons.</p>
+
+        <div class="cards" style="margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px">
+          <div class="plan" role="article" aria-label="Starter plan">
+            <h3>Explorer</h3>
+            <p style="color:var(--muted)">Perfect for first-time travelers</p>
+            <div style="font-size:20px;font-weight:800;margin-top:8px">₹24,999 <small style="font-weight:600;color:var(--muted)">/person</small></div>
+            <ul style="color:var(--muted); margin-top:12px">
+              <li>Standard hotel stays</li>
+              <li>2 guided experiences</li>
+              <li>Airport pickup</li>
+            </ul>
+            <div style="margin-top:12px">
+              <button class="btn" onclick="purchase('Explorer')">Book Now</button>
+            </div>
+          </div>
+
+          <div class="plan popular" role="article" aria-label="Most popular plan">
+            <h3>Adventure</h3>
+            <p style="color:var(--muted)">Small-group adventures & expert guides</p>
+            <div style="font-size:20px;font-weight:800;margin-top:8px">₹44,999 <small style="font-weight:600;color:var(--muted)">/person</small></div>
+            <ul style="color:var(--muted); margin-top:12px">
+              <li>Premium lodges</li>
+              <li>4 guided experiences</li>
+              <li>Meals included</li>
+            </ul>
+            <div style="margin-top:12px">
+              <button class="btn" onclick="purchase('Adventure')">Book Now</button>
+            </div>
+          </div>
+
+          <div class="plan" role="article" aria-label="Luxury plan">
+            <h3>Luxury</h3>
+            <p style="color:var(--muted)">Bespoke, private services & exclusive stays</p>
+            <div style="font-size:20px;font-weight:800;margin-top:8px">₹89,999 <small style="font-weight:600;color:var(--muted)">/person</small></div>
+            <ul style="color:var(--muted); margin-top:12px">
+              <li>Private transfers</li>
+              <li>Concierge service</li>
+              <li>Unique experiences</li>
+            </ul>
+            <div style="margin-top:12px">
+              <button class="btn" onclick="purchase('Luxury')">Book Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG PREVIEW -->
+    <section id="blog" aria-labelledby="blogTitle" style="padding:56px 0;">
+      <div class="container">
+        <h2 id="blogTitle">From our Journal</h2>
+        <p style="color:var(--muted)">Stories, tips, and travel know-how.</p>
+
+        <div class="blog-grid" style="margin-top:18px">
+          <article style="background:var(--card);color:#111827;padding:14px;border-radius:12px">
+            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1200&q=80" alt="Packing tips" style="border-radius:10px;max-height:160px;object-fit:cover">
+            <h4 style="margin-top:12px">8 Packing Tips for Smooth Travel</h4>
+            <p style="color:var(--muted);font-size:14px">How to pack light and smart — essentials and personal must-haves.</p>
+            <a class="pill" href="#" style="margin-top:8px;display:inline-block">Read</a>
+          </article>
+
+          <article style="background:var(--card);color:#111827;padding:14px;border-radius:12px">
+            <img src="https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?auto=format&fit=crop&w=1200&q=80" alt="Culinary travel" style="border-radius:10px;max-height:160px;object-fit:cover">
+            <h4 style="margin-top:12px">Culinary Journeys: Finding Authentic Flavors</h4>
+            <p style="color:var(--muted);font-size:14px">How local food tells a region's story.</p>
+            <a class="pill" href="#" style="margin-top:8px;display:inline-block">Read</a>
+          </article>
+
+          <article style="background:var(--card);color:#111827;padding:14px;border-radius:12px">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=80" alt="Sustainable travel" style="border-radius:10px;max-height:160px;object-fit:cover">
+            <h4 style="margin-top:12px">Sustainable Travel — Small Steps, Big Impact</h4>
+            <p style="color:var(--muted);font-size:14px">Simple ways to reduce your footprint on the road.</p>
+            <a class="pill" href="#" style="margin-top:8px;display:inline-block">Read</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faqTitle" style="padding:40px 0 60px;">
+      <div class="container">
+        <h2 id="faqTitle">Frequently Asked Questions</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+          <div class="item">
+            <button class="q" aria-expanded="false" onclick="toggleFaq(this)">What is included in a package?</button>
+            <div class="a" style="display:none;color:var(--muted);padding-top:8px">Packages typically include accommodation, guided experiences, some meals, and transfers. Details are in each trip description.</div>
+          </div>
+          <div class="item">
+            <button class="q" aria-expanded="false" onclick="toggleFaq(this)">Can I customize an itinerary?</button>
+            <div class="a" style="display:none;color:var(--muted);padding-top:8px">Yes — most of our packages are fully customizable to match your schedule and interests.</div>
+          </div>
+          <div class="item">
+            <button class="q" aria-expanded="false" onclick="toggleFaq(this)">Do you offer group discounts?</button>
+            <div class="a" style="display:none;color:var(--muted);padding-top:8px">Group discounts are available on request for groups of 6 or more travelers.</div>
+          </div>
+          <div class="item">
+            <button class="q" aria-expanded="false" onclick="toggleFaq(this)">What about travel insurance?</button>
+            <div class="a" style="display:none;color:var(--muted);padding-top:8px">We recommend travel insurance and offer options at booking for convenience.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <h2 id="contactTitle">Get in touch</h2>
+        <p style="color:var(--muted)">Tell us about your dream trip and we'll craft a plan.</p>
+
+        <div class="grid">
+          <div class="form card" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));">
+            <form id="contactForm" onsubmit="submitForm(event)" novalidate>
+              <label for="name">Name</label>
+              <input id="name" name="name" required placeholder="Your full name">
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com">
+
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" required placeholder="+91 9xxxxxxxxx">
+
+              <label for="package">Interested Package</label>
+              <select id="package" name="package">
+                <option value="explorer">Explorer</option>
+                <option value="adventure">Adventure</option>
+                <option value="luxury">Luxury</option>
+                <option value="custom">Custom</option>
+              </select>
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell us roughly where you'd like to go and the dates"></textarea>
+
+              <div style="display:flex;gap:10px;margin-top:10px">
+                <button class="btn" type="submit">Send message</button>
+                <button class="btn secondary" type="button" onclick="callNumber()">Call us</button>
+              </div>
+
+              <div id="formStatus" role="status" aria-live="polite" style="margin-top:10px;color:var(--muted)"></div>
+            </form>
+          </div>
+
+          <aside class="card" aria-label="Contact details & map">
+            <h4 style="margin-top:0">Contact Details</h4>
+            <p style="margin:6px 0;color:var(--muted)">Address: [Address]</p>
+            <p style="margin:6px 0;color:var(--muted)">Phone: +91 96766 59153</p>
+            <p style="margin:6px 0;color:var(--muted)">Email: info@redescreation.in</p>
+
+            <div style="margin-top:10px;border-radius:8px;overflow:hidden;height:220px">
+              <!-- Map embed placeholder (replace with real embed if you want) -->
+              <iframe title="map" width="100%" height="220" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.2799076421!2d-74.2598676750402!3d40.69767006394854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDU4JzU5LjMiTiA3NMKwMTUnMTQuNiJX!5e0!3m2!1sen!2sin!4v1625588728302!5m2!1sen!2sin" allowfullscreen></iframe>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <a href="#" aria-label="Follow us on Facebook" class="pill">Facebook</a>
+              <a href="#" aria-label="Follow us on Instagram" class="pill">Instagram</a>
+              <a href="#" aria-label="Follow us on Twitter" class="pill">Twitter</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER --> 
+    <footer role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong>VoyagePro</strong>
+            <p style="color:var(--muted);margin-top:6px">Curated journeys and sustainable travel experiences.</p>
+          </div> 
+          <div>
+            <h4 style="margin-top:0">Quick Links</h4>
+            <nav aria-label="Footer">
+              <a href="index.html" style="display:block;color:var(--muted);margin:6px 0">Home</a>
+              <a href="about.html" style="display:block;color:var(--muted);margin:6px 0">ABout</a>
+              <a href="contact.html" style="display:block;color:var(--muted);margin:6px 0">contact</a>
+            </nav>
+          </div>
+          <div>
+            <h4 style="margin-top:0">Legal</h4>
+            <a href="#" style="display:block;color:var(--muted);margin:6px 0">Privacy Policy</a>
+            <a href="#" style="display:block;color:var(--muted);margin:6px 0">Terms</a>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.03);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div style="color:var(--muted)">© <span id="year"></span> VoyagePro. All rights reserved.</div>
+          <div style="color:var(--muted)">Designed by Redes Creation — <a href="https://www.redescreation.in" style="color:var(--muted)">redescreation.in</a></div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CONTACT POPUP (simple) -->
+  <div id="contactPopup" role="dialog" aria-modal="true" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:400">
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)" onclick="closeContactPopup()"></div>
+    <div style="width:92%;max-width:720px;background:linear-gradient(180deg,#0b0f12,#0f1724);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:var(--shadow-md);position:relative">
+      <button style="position:absolute;right:12px;top:12px;background:transparent;border:none;color:#fff;font-size:18px" onclick="closeContactPopup()" aria-label="Close">✕</button>
+      <h3 style="margin-top:0">Request a Quote</h3>
+      <p style="color:var(--muted)">Tell us what you’re dreaming of — we’ll get back in 24 hours.</p>
+      <form onsubmit="submitPopup(event)" id="popupForm">
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+          <input required placeholder="Full name" name="name">
+          <input required type="email" placeholder="Email" name="email">
+        </div>
+        <input required placeholder="Phone" style="margin-top:8px" name="phone">
+        <textarea placeholder="Your message" rows="4" style="margin-top:8px" name="message"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+          <button class="btn" type="submit">Send</button>
+          <button class="btn secondary" type="button" onclick="closeContactPopup()">Cancel</button>
+        </div>
+        <div id="popupStatus" role="status" aria-live="polite" style="margin-top:8px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ===========================
+    // Utility: set year
+    // ===========================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===========================
+    // Mobile menu toggle
+    // ===========================
+    function toggleMobileMenu(evt){
+      const menu = document.getElementById('mobileMenu');
+      const toggle = document.getElementById('mobileToggle');
+      if(menu.style.display === 'none' || menu.style.display === ''){
+        menu.style.display = 'block';
+        toggle.setAttribute('aria-expanded','true');
+        menu.setAttribute('aria-hidden','false');
+      } else {
+        menu.style.display = 'none';
+        toggle.setAttribute('aria-expanded','false');
+        menu.setAttribute('aria-hidden','true');
+      }
+    }
+
+    // ===========================
+    // Trips filter
+    // ===========================
+    function filterTrips(e){
+      const clicked = e.currentTarget || e;
+      // handle if triggered programmatically
+      const filter = clicked.dataset ? clicked.dataset.filter : clicked;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      // find the button with matching filter
+      Array.from(document.querySelectorAll('.pill')).forEach(p =>{
+        if(p.dataset && p.dataset.filter === filter) p.classList.add('active');
+      });
+
+      document.querySelectorAll('#tripGrid .trip').forEach(trip=>{
+        const cat = trip.dataset.category || 'all';
+        if(filter === 'all' || cat === filter){
+          trip.style.display = '';
+          trip.style.opacity = 0;
+          setTimeout(()=>trip.style.opacity = 1, 30);
+        } else {
+          trip.style.display = 'none';
+        }
+      });
+    }
+
+    // ===========================
+    // Testimonials carousel (simple)
+    // ===========================
+    let testiIndex = 0;
+    function showTesti(idx){
+      const items = document.querySelectorAll('.testimonial');
+      items.forEach((it,i)=> it.style.display = (i===idx)?'block':'none');
+    }
+    function nextTesti(){
+      const items = document.querySelectorAll('.testimonial');
+      testiIndex = (testiIndex + 1) % items.length;
+      showTesti(testiIndex);
+    }
+    function prevTesti(){
+      const items = document.querySelectorAll('.testimonial');
+      testiIndex = (testiIndex - 1 + items.length) % items.length;
+      showTesti(testiIndex);
+    }
+    // auto rotate
+    setInterval(nextTesti, 8000);
+
+    // ===========================
+    // Contact form (client-side demo)
+    // ===========================
+    function submitForm(e){
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      status.textContent = 'Sending…';
+      // simulate network operation
+      setTimeout(()=>{
+        status.textContent = 'Thanks! We received your message — our travel team will contact you soon.';
+        e.target.reset();
+      }, 900);
+    }
+
+    function submitPopup(e){
+      e.preventDefault();
+      const status = document.getElementById('popupStatus');
+      status.textContent = 'Sending…';
+      setTimeout(()=>{
+        status.textContent = 'Request received! We will contact you within 24 hours.';
+        e.target.reset();
+        setTimeout(closeContactPopup,900);
+      },900);
+    }
+
+    function purchase(plan){
+      alert('Thanks — you selected: ' + plan + '. We will reach out to confirm details.');
+    }
+
+    function callNumber(){
+      window.location.href = 'tel:+919676659153';
+    }
+
+    function scrollToContact(){
+      const el = document.getElementById('contact');
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}) }
+    }
+
+    // ===========================
+    // Popup open/close
+    // ===========================
+    function openContactPopup(){
+      const popup = document.getElementById('contactPopup');
+      popup.style.display = 'flex';
+      popup.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeContactPopup(){
+      const popup = document.getElementById('contactPopup');
+      popup.style.display = 'none';
+      popup.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    // ===========================
+    // FAQ toggles
+    // ===========================
+    function toggleFaq(btn){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const a = btn.nextElementSibling;
+      if(!expanded){
+        a.style.display = 'block';
+      } else {
+        a.style.display = 'none';
+      }
+    }
+
+    // reveal animations on page load
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.fade-in').forEach(el=>{
+        el.style.opacity = 0;
+        setTimeout(()=>{ el.classList.add('visible') }, 20);
+      });
+      // small staggers (already defined in CSS with classes)
+      showTesti(0);
+    });
+
+    // Accessibility: keyboard close for popups
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        closeContactPopup();
+        const menu = document.getElementById('mobileMenu');
+        if(menu && menu.style.display === 'block') toggleMobileMenu();
+      }
+    });
+  </script>
+</body>
+</html>

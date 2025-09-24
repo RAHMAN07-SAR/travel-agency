@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VoyagePro Travel — Curated Journeys & Experiences</title>
+  <meta name="description" content="VoyagePro Travel — curated travel packages, bespoke itineraries and unforgettable experiences. Based in [Location]. Contact +91 96766 59153" />
+  <meta name="author" content="VoyagePro / Redes Creation" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" href="https://images.unsplash.com/photo-1502920917128-1aa500764bce?auto=format&fit=crop&w=64&q=60" />
+  <meta property="og:title" content="VoyagePro Travel — Curated Journeys"/>
+  <meta property="og:description" content="Bespoke travel packages, curated experiences. Contact us: +91 96766 59153"/>
+  <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"/>
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style> 
+    /* RESET */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:"Poppins",sans-serif;background:#0c0c0c;color:#fff;line-height:1.6;}
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    h1,h2,h3,h4{font-weight:700;}
+    p{color:#bbb;}
+    section{padding:80px 10%;}
+/* ===========================
+       NAV / HEADER
+       =========================== */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:80;
+      background:linear-gradient(180deg, rgba(11,15,18,0.6), rgba(11,15,18,0.85));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .header-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .logo{
+      width:46px;
+      height:46px;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(255,255,255,0.03);
+      background:linear-gradient(135deg,#111827,#1f2937);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--primary);
+      font-size:18px;
+    }
+    .brand h1{font-size:18px;margin:0;color:#fff;letter-spacing:0.2px}
+    nav.main-nav{
+      display:flex;
+      gap:22px;
+      align-items:center;
+    }
+    nav.main-nav a{
+      color:#cbd5e1;
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    nav.main-nav a:hover,
+    nav.main-nav a[aria-current="page"]{
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      color:#fff;
+    }
+    .cta-group{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      background:var(--primary);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      border:none;
+      box-shadow: 0 6px 18px rgba(229,57,53,0.18);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.06);
+      font-weight:600;
+      box-shadow:none;
+    }
+    .btn:active{transform:translateY(1px)}
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      width:44px;height:44px;border-radius:10px;
+      align-items:center;justify-content:center;color:#fff;
+    }
+
+    /* HERO */
+    .hero{height:50vh;background:url("https://images.unsplash.com/photo-1522199710521-72d69614c702") center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;}
+    .hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);}
+    .hero-content{position:relative;z-index:2;animation:fadeIn 1.2s ease;}
+    .hero-content h1{font-size:3rem;margin-bottom:15px;}
+    .hero-content p{color:#ddd;}
+
+    /* CONTACT SECTION */
+    .contact-container{display:grid;grid-template-columns:2fr 1fr;gap:40px;margin-top:60px;}
+    .contact-form{background:#1a1a1a;padding:30px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);}
+    .contact-form h2{color:#ff0000;margin-bottom:20px;}
+    .contact-form form{display:flex;flex-direction:column;gap:20px;}
+    .contact-form input,.contact-form textarea{width:100%;padding:14px;border:none;border-radius:8px;background:#111;color:#fff;resize:none;}
+    .contact-form button{padding:14px 25px;background:#ff0000;color:#fff;font-weight:600;border:none;border-radius:8px;cursor:pointer;transition:.3s;}
+    .contact-form button:hover{background:#e60000;}
+
+    /* CONTACT INFO */
+    .contact-info{background:#1c1c1c;padding:30px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.5);}
+    .contact-info h3{margin-bottom:20px;color:#ff0000;}
+    .info-item{display:flex;align-items:center;gap:15px;margin-bottom:25px;}
+    .info-item i{font-size:1.5rem;color:#ff0000;animation:pulse 1.5s infinite;}
+    @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+    /* MAP */
+    .map{margin-top:70px;border-radius:15px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.5);}
+    .map iframe{width:100%;height:400px;border:0;}
+
+    /* CTA */
+    .cta{background:#ff0000;text-align:center;padding:70px 20px;border-radius:15px;margin-top:90px;}
+    .cta h2{margin-bottom:20px;}
+    .cta a{display:inline-block;background:#fff;color:#ff0000;padding:14px 35px;border-radius:30px;font-weight:600;transition:.3s;}
+    .cta a:hover{background:#000;color:#fff;}
+
+    /* ===========================
+       FOOTER
+       =========================== */
+    footer{ padding:28px 0 60px; color:rgba(230,238,246,0.85); border-top:1px solid rgba(255,255,255,0.03); margin-top:40px; }
+    .footer-grid{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px; align-items:start; }
+
+    /* ===========================
+       RESPONSIVE
+       =========================== */
+    @media (max-width:1100px){
+      .hero .hero-inner{ grid-template-columns:1fr 380px }
+      .about-inner{ grid-template-columns:1fr }
+      .portfolio .trip-grid{ grid-template-columns:repeat(2,1fr) }
+      .services .grid{ grid-template-columns:repeat(2,1fr) }
+      .blog-grid{ grid-template-columns:repeat(2,1fr) }
+    }
+    @media (max-width:820px){
+      nav.main-nav{ display:none }
+      .mobile-toggle{ display:inline-flex }
+      .hero .hero-inner{ grid-template-columns:1fr; text-align:left }
+      .hero .overlay-shape{ display:none }
+      .hero-visual{ margin-top:18px }
+      .services .grid{ grid-template-columns:1fr }
+      .trip-grid{ grid-template-columns:1fr }
+      .testimonial{ width:100% }
+      .pricing .cards{ grid-template-columns:1fr }
+      .footer-grid{ grid-template-columns:1fr }
+      .contact .grid{ grid-template-columns:1fr }
+    }
+
+    /* ===========================
+       SMALL INTERACTIONS & UTILITIES
+       =========================== */
+    .fade-in{ opacity:0; transform:translateY(8px); animation: fadeUp .7s forwards; }
+    .fade-in.delay-1{ animation-delay:.08s }
+    .fade-in.delay-2{ animation-delay:.16s }
+    .fade-in.delay-3{ animation-delay:.24s }
+    @keyframes fadeUp{ to{opacity:1; transform:none} }
+    .sr-only{ position:absolute!important; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0 }
+    .grid-gap{ display:grid; grid-template-columns: repeat(12, 1fr); gap:12px; }
+    /* ANIMATIONS */
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-40px);}to{opacity:1;transform:translateY(0);}}
+
+    /* RESPONSIVE */
+    @media(max-width:992px){.contact-container{grid-template-columns:1fr;}}
+    @media(max-width:768px){
+      nav ul{display:none;flex-direction:column;background:#111;position:absolute;right:20px;top:60px;width:220px;padding:20px;}
+      nav ul.active{display:flex;}
+      .menu-toggle{display:flex;}
+      .hero-content h1{font-size:2rem;}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="container header-inner">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">VP</div>
+        <div>
+          <h1>VoyagePro</h1>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">Curated Journeys — [Location]</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="cta-group" role="region" aria-label="Header actions">
+        <button class="btn" onclick="scrollToContact()" title="Call us now">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.72 19.72 0 0 1-8.63-3.11 19.5 19.5 0 0 1-6-6A19.72 19.72 0 0 1 1.08 4.18 2 2 0 0 1 3 2h3a2 2 0 0 1 2 1.72c.12 1.05.38 2.08.78 3.03a2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l1.22-1.22a2 2 0 0 1 2.11-.45c.95.4 1.98.66 3.03.78A2 2 0 0 1 22 16.92z" fill="currentColor"/></svg>
+          +91 96766 59153
+        </button>
+        <button class="btn secondary" onclick="openContactPopup()" aria-haspopup="dialog">Get a Quote</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu" onclick="toggleMobileMenu(event)">
+          <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+            <rect width="18" height="2" rx="1" fill="white"></rect>
+            <rect y="5" width="18" height="2" rx="1" fill="white"></rect>
+            <rect y="10" width="18" height="2" rx="1" fill="white"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobileMenu" role="dialog" aria-modal="false" aria-hidden="true" style="position:fixed;inset:0;display:none;z-index:200">
+      <div style="position:absolute;inset:0;background:rgba(3,7,12,0.6)" onclick="toggleMobileMenu()"></div>
+      <div style="position:absolute;right:0;top:0;height:100%;width:320px;background:#071018;padding:20px;border-left:1px solid rgba(255,255,255,0.03);">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="logo" style="width:40px;height:40px">VP</div>
+            <div>
+              <strong>VoyagePro</strong><div style="font-size:12px;color:var(--muted)">Based in [Location]</div>
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu()" aria-label="Close menu" style="background:transparent;border:none;color:#fff;font-size:18px">✕</button>
+        </div>
+        <nav style="margin-top:22px;display:flex;flex-direction:column;gap:12px">
+          <a href="index.html" style="padding:12px;border-radius:8px">Home</a>
+          <a href="about.html" style="padding:12px;border-radius:8px">About</a>
+          <a href="programs.html" style="padding:12px;border-radius:8px">Programs</a>
+          <a href="testimonials.html" style="padding:12px;border-radius:8px">Testimonials</a>
+          <a href="blog.html" style="padding:12px;border-radius:8px">Blog</a>
+          <a href="contact.html" style="padding:12px;border-radius:8px">Contact</a>
+        </nav>
+        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.03);padding-top:12px;display:flex;gap:10px">
+          <a href="#" aria-label="facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="twitter"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Contact Us</h1>
+      <p>We’d love to hear from you. Reach out today.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-container">
+    <!-- FORM -->
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="text" id="phone" placeholder="Your Phone">
+        <textarea id="message" rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- INFO -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <div class="info-item"><i><i class="fa-solid fa-location-dot"></i></i><span>Hyderabad, India</span></div>
+      <div class="info-item"><i><i class="fa-solid fa-phone"></i></i><span>+91 96766 59153</span></div>
+      <div class="info-item"><i><i class="fa-solid fa-envelope"></i></i><span>info@redescreation.in</span></div>
+      <div class="info-item"><i><i class="fa-solid fa-globe"></i></i><span>www.redescreation.in</span></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.5078772734425!2d78.48667131536043!3d17.38504498808062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99f6e88fef41%3A0xa33b4db4a0a7c63a!2sHyderabad!5e0!3m2!1sen!2sin!4v1678458939097!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to Plan Your Next Adventure?</h2>
+    <a href="programs.html">View Our Programs</a>
+  </section>
+
+  <!-- FOOTER -->
+    <footer role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong>VoyagePro</strong>
+            <p style="color:var(--muted);margin-top:6px">Curated journeys and sustainable travel experiences.</p>
+          </div>
+          <div>
+            <h4 style="margin-top:0">Quick Links</h4>
+            <nav aria-label="Footer">
+              <a href="index.html" style="display:block;color:var(--muted);margin:6px 0">Home</a>
+              <a href="about.html" style="display:block;color:var(--muted);margin:6px 0">ABout</a>
+              <a href="contact.html" style="display:block;color:var(--muted);margin:6px 0">contact</a>
+            </nav>
+          </div>
+          <div>
+            <h4 style="margin-top:0">Legal</h4>
+            <a href="#" style="display:block;color:var(--muted);margin:6px 0">Privacy Policy</a>
+            <a href="#" style="display:block;color:var(--muted);margin:6px 0">Terms</a>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;border-top:1px solid rgba(255,255,255,0.03);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <div style="color:var(--muted)">© <span id="year"></span> VoyagePro. All rights reserved.</div>
+          <div style="color:var(--muted)">Designed by Redes Creation — <a href="https://www.redescreation.in" style="color:var(--muted)">redescreation.in</a></div>
+        </div>
+      </div>
+    </footer>
+
+  <!-- JS -->
+  <script>
+   // ===========================
+    // Utility: set year
+    // ===========================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===========================
+    // Mobile menu toggle
+    // ===========================
+    function toggleMobileMenu(evt){
+      const menu = document.getElementById('mobileMenu');
+      const toggle = document.getElementById('mobileToggle');
+      if(menu.style.display === 'none' || menu.style.display === ''){
+        menu.style.display = 'block';
+        toggle.setAttribute('aria-expanded','true');
+        menu.setAttribute('aria-hidden','false');
+      } else {
+        menu.style.display = 'none';
+        toggle.setAttribute('aria-expanded','false');
+        menu.setAttribute('aria-hidden','true');
+      }
+    }
+
+    // Contact form validation
+    const form=document.getElementById('contactForm');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const message=document.getElementById('message').value.trim();
+      if(name===""||email===""||message===""){
+        alert("Please fill out all required fields.");
+        return;
+      }
+      alert("Thank you, "+name+"! Your message has been sent.");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
